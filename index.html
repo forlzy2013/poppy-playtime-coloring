@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poppy Playtime Para Colorir - Desenhos Grátis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .stats-bar {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .category-btn:hover {
+            background: #45b7af;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .category-btn.active {
+            background: #ff6b6b;
+        }
+        
+        .coloring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .coloring-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .coloring-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #666;
+            border: 2px dashed #ccc;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .difficulty {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .easy { background: #4CAF50; color: white; }
+        .medium { background: #FF9800; color: white; }
+        .hard { background: #F44336; color: white; }
+        
+        .download-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(45deg, #5a6fd8, #6a4190);
+            transform: scale(1.02);
+        }
+        
+        .seo-content {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .keyword-highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .popularity-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .category-nav {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎨 Poppy Playtime Para Colorir</h1>
+        <p>Desenhos grátis para imprimir e colorir - Huggy Wuggy, Mommy Long Legs e muito mais!</p>
+    </div>
+    
+    <div class="stats-bar">
+        ⭐ Mais de 50 desenhos disponíveis | 📥 Download grátis em PDF | 🖨️ Pronto para imprimir
+    </div>
+    
+    <div class="container">
+        <div class="category-nav">
+            <button class="category-btn active" data-category="all">Todos os Desenhos</button>
+            <button class="category-btn" data-category="huggy">Huggy Wuggy</button>
+            <button class="category-btn" data-category="mommy">Mommy Long Legs</button>
+            <button class="category-btn" data-category="chapter1">Capítulo 1</button>
+            <button class="category-btn" data-category="chapter3">Capítulo 3</button>
+            <button class="category-btn" data-category="kissy">Kissy Missy</button>
+        </div>
+        
+        <div class="coloring-grid" id="coloringGrid">
+            <!-- Huggy Wuggy Cards -->
+            <div class="coloring-card" data-category="huggy">
+                <div class="popularity-indicator">🔥 Popular</div>
+                <div class="card-image">
+                    🧸 Huggy Wuggy Sorrindo
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Huggy Wuggy Para Colorir</h3>
+                    <div class="card-meta">
+                        <span>👶 Para crianças</span>
+                        <span class="difficulty easy">Fácil</span>
+                    </div>
+                    <button class="download-btn" onclick="downloadColoring('huggy-wuggy-1')">
+                        📥 Baixar PDF Grátis
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mommy Long Legs Card -->
+            <div class="coloring-card" data-category="mommy">
+                <div class="card-image">
+                    🕷️ Mommy Long Legs
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Mommy Long Legs Para Colorir</h3>
+                    <div class="card-meta">
+                        <span>🎨 Detalhado</span>
+                        <span class="difficulty medium">Médio</span>
+                    </div>
+                    <button class="download-btn" onclick="downloadColoring('mommy-long-legs-1')">
+                        📥 Baixar PDF Grátis
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chapter 3 Card -->
+            <div class="coloring-card" data-category="chapter3">
+                <div class="popularity-indicator">🆕 Novo</div>
+                <div class="card-image">
+                    🏭 Cenário Capítulo 3
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Poppy Playtime Capítulo 3 Cenários</h3>
+                    <div class="card-meta">
+                        <span>🌟 Exclusivo</span>
+                        <span class="difficulty hard">Difícil</span>
+                    </div>
+                    <button class="download-btn" onclick="downloadColoring('chapter3-scene-1')">
+                        📥 Baixar PDF Grátis
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Kissy Missy Card -->
+            <div class="coloring-card" data-category="kissy">
+                <div class="card-image">
+                    💋 Kissy Missy
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Kissy Missy Para Colorir</h3>
+                    <div class="card-meta">
+                        <span>❤️ Fofa</span>
+                        <span class="difficulty easy">Fácil</span>
+                    </div>
+                    <button class="download-btn" onclick="downloadColoring('kissy-missy-1')">
+                        📥 Baixar PDF Grátis
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Group Coloring Card -->
+            <div class="coloring-card" data-category="all">
+                <div class="popularity-indicator">🎁 Combo</div>
+                <div class="card-image">
+                    👥 Todos os Personagens
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Todos os Personagens Poppy Playtime</h3>
+                    <div class="card-meta">
+                        <span>📚 Kit Completo</span>
+                        <span class="difficulty medium">Variado</span>
+                    </div>
+                    <button class="download-btn" onclick="downloadColoring('all-characters-pack')">
+                        📥 Baixar Kit Completo
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chapter 1 Card -->
+            <div class="coloring-card" data-category="chapter1">
+                <div class="card-image">
+                    🏭 Fábrica Abandonada
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Poppy Playtime Capítulo 1</h3>
+                    <div class="card-meta">
+                        <span>🏭 Clássico</span>
+                        <span class="difficulty easy">Fácil</span>
+                    </div>
+                    <button class="download-btn" onclick="downloadColoring('chapter1-factory')">
+                        📥 Baixar PDF Grátis
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="seo-content">
+            <h2>🎨 Desenhos do Poppy Playtime Para Colorir Grátis</h2>
+            <p>Aqui você encontra os melhores <span class="keyword-highlight">desenhos para colorir do Poppy Playtime</span> totalmente grátis! Nossa coleção inclui todos os <span class="keyword-highlight">personagens de Poppy Playtime</span> como Huggy Wuggy, Mommy Long Legs, Kissy Missy e muito mais.</p>
+            
+            <h3>🧸 Por que escolher nossos desenhos para colorir?</h3>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>✅ Desenhos em alta qualidade para impressão</li>
+                <li>✅ Compatível com todos os <span class="keyword-highlight">capítulos do Poppy Playtime</span></li>
+                <li>✅ Diferentes níveis de dificuldade</li>
+                <li>✅ Download gratuito em PDF</li>
+                <li>✅ Novos desenhos adicionados semanalmente</li>
+            </ul>
+            
+            <h3>🎮 Sobre o Poppy Playtime</h3>
+            <p><span class="keyword-highlight">Poppy Playtime</span> é um jogo de terror que conquistou milhões de jogadores ao redor do mundo. Com personagens únicos e uma história envolvente, agora você pode colorir seus personagens favoritos e dar vida à fábrica de brinquedos abandonada!</p>
+        </div>
+    </div>
+    
+    <script>
+        // Category filtering
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const coloringCards = document.querySelectorAll('.coloring-card');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const category = button.dataset.category;
+                
+                coloringCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Download tracking
+        function downloadColoring(id) {
+            // Track download event
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'download', {
+                    'event_category': 'coloring_page',
+                    'event_label': id
+                });
+            }
+            
+            // Show download modal or redirect
+            alert(`📥 Baixando: ${id}.pdf\n\n✅ Download iniciado!\n🖨️ Não esqueça de imprimir em papel branco`);
+            
+            // Here you would implement actual PDF generation/download
+            // For demo purposes, we're just showing an alert
+        }
+        
+        // Simple animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        coloringCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
